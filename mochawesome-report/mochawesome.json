@@ -1,0 +1,215 @@
+{
+  "stats": {
+    "suites": 2,
+    "tests": 2,
+    "passes": 2,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-08-24T11:23:12.295Z",
+    "end": "2026-08-24T11:23:29.672Z",
+    "duration": 17377,
+    "testsRegistered": 2,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "6484b9a5-cf58-4af8-b02b-e8bcc52259f7",
+      "title": "",
+      "fullFile": "",
+      "file": "",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "dc2b9d79-231e-4eef-8e6b-e8ddf89b9e16",
+          "title": "Add User Feature",
+          "fullFile": "/Users/Adityaap08/web-ui-automation/test/AddUser.test.js",
+          "file": "/test/AddUser.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"Add User Feature\"",
+              "fullTitle": "Add User Feature \"before all\" hook in \"Add User Feature\"",
+              "timedOut": false,
+              "duration": 1629,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await new Builder()\n    .forBrowser('chrome')\n    .build();",
+              "err": {},
+              "uuid": "25a8a00d-2d84-4f3e-bd75-97347b7607de",
+              "parentUUID": "dc2b9d79-231e-4eef-8e6b-e8ddf89b9e16",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"Add User Feature\"",
+              "fullTitle": "Add User Feature \"after all\" hook in \"Add User Feature\"",
+              "timedOut": false,
+              "duration": 104,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "if (driver) {\n    await driver.quit();\n}",
+              "err": {},
+              "uuid": "ec6770f1-8cd1-46f0-8244-971e33cd9c02",
+              "parentUUID": "dc2b9d79-231e-4eef-8e6b-e8ddf89b9e16",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "should add user successfully",
+              "fullTitle": "Add User Feature should add user successfully",
+              "timedOut": false,
+              "duration": 7298,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// 1. Buka website\n        await driver.get('https://belajar-bareng.onrender.com/');\n        // 2. Login\n        const usernameLogin = await driver.findElement(\n            By.css('[data-testid=\"username-input\"]')\n        );\n        const passwordLogin = await driver.findElement(\n            By.css('[data-testid=\"password-input\"]')\n        );\n        const loginButton = await driver.findElement(\n            By.css('[data-testid=\"login-button\"]')\n        );\n        await usernameLogin.sendKeys('admin');\n        await passwordLogin.sendKeys('admin');\n        await loginButton.click();\n        // 3. Tunggu dan klik tombol Add\n        const addButton = await driver.wait(\n            until.elementLocated(\n                By.css('[data-testid=\"add-button\"]')\n            ),\n            10000\n        );\n        await addButton.click();\n        // 4. Isi form Add User\n        const usernameInput = await driver.wait(\n            until.elementLocated(\n                By.css('[data-testid=\"username-input\"]')\n            ),\n            10000\n        );\n        const ageInput = await driver.findElement(\n            By.css('[data-testid=\"age-input\"]')\n        );\n        const submitButton = await driver.findElement(\n            By.css('[data-testid=\"submit-button\"]')\n        );\n        await usernameInput.sendKeys('Aditest');\n        await ageInput.sendKeys('27');\n        // 5. Submit\n        await submitButton.click();\n        // 6. Assertion popup success\n        const successToast = await driver.wait(\n            until.elementLocated(\n                By.css('[data-testid=\"toast-item-success-added\"]')\n            ),\n            10000\n        );\n        await driver.wait(\n            until.elementIsVisible(successToast),\n            10000\n        );\n        const toastContent = await driver.findElement(\n            By.css('[data-testid=\"toast-content\"]')\n        );\n        const successMessage = await toastContent.getText();\n        assert.ok(\n            successMessage.includes('User successfully added'),\n            'Success message should confirm user was added'\n        );",
+              "err": {},
+              "uuid": "5b2d6a3f-2e67-416e-a392-0a4c39a017b2",
+              "parentUUID": "dc2b9d79-231e-4eef-8e6b-e8ddf89b9e16",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "5b2d6a3f-2e67-416e-a392-0a4c39a017b2"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 7298,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 30000
+        },
+        {
+          "uuid": "7ced350a-fb49-4dd0-8bb8-16ef3bbbbdfc",
+          "title": "Login Feature",
+          "fullFile": "/Users/Adityaap08/web-ui-automation/test/login.test.js",
+          "file": "/test/login.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"Login Feature\"",
+              "fullTitle": "Login Feature \"before all\" hook in \"Login Feature\"",
+              "timedOut": false,
+              "duration": 1600,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await new Builder()\n    .forBrowser('chrome')\n    .build();",
+              "err": {},
+              "uuid": "21f41816-cda2-480b-aa3e-c5091ca6046d",
+              "parentUUID": "7ced350a-fb49-4dd0-8bb8-16ef3bbbbdfc",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"Login Feature\"",
+              "fullTitle": "Login Feature \"after all\" hook in \"Login Feature\"",
+              "timedOut": false,
+              "duration": 104,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "if (driver) {\n    await driver.quit();\n}",
+              "err": {},
+              "uuid": "545af40a-f962-4be8-bd7e-fd16cb691e50",
+              "parentUUID": "7ced350a-fb49-4dd0-8bb8-16ef3bbbbdfc",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "should login successfully",
+              "fullTitle": "Login Feature should login successfully",
+              "timedOut": false,
+              "duration": 6634,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.get('https://belajar-bareng.onrender.com/');\n    \nconst usernameInput = await driver.findElement(\n    By.css('[data-testid=\"username-input\"]')\n);\n    \nconst passwordInput = await driver.findElement(\n    By.css('[data-testid=\"password-input\"]')\n);\n    \nconst loginButton = await driver.findElement(\n    By.css('[data-testid=\"login-button\"]')\n);\n    \nawait usernameInput.sendKeys('admin');\nawait passwordInput.sendKeys('admin');\n    \nawait loginButton.click();\n\nconst addButton = await driver.wait(\n    until.elementLocated(\n        By.css('[data-testid=\"add-button\"]')\n    ),\n    5000\n);\n\nassert.ok(await addButton.isDisplayed());",
+              "err": {},
+              "uuid": "852ff0ac-b5fc-4946-a382-424a621f4393",
+              "parentUUID": "7ced350a-fb49-4dd0-8bb8-16ef3bbbbdfc",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "852ff0ac-b5fc-4946-a382-424a621f4393"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 6634,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 30000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.8.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.0.1"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.2"
+    }
+  }
+}
